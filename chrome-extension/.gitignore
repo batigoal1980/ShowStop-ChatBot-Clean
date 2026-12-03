@@ -1,0 +1,7 @@
+# Icons (user-generated)
+icons/*.png
+
+# OS files
+.DS_Store
+Thumbs.db
+

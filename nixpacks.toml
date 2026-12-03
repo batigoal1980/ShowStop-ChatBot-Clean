@@ -1,0 +1,32 @@
+[phases.setup]
+nixPkgs = ["nodejs_18"]
+
+[phases.install]
+cmds = [
+  "npm ci --prefer-offline --no-audit", 
+  "cd client && npm ci --prefer-offline --no-audit",
+  "bash scripts/install-playwright-deps.sh || npx playwright install chromium"
+]
+
+[phases.build]
+cmds = ["cd client && CI=false DISABLE_ESLINT_PLUGIN=true npm run build"]
+
+[phases.cleanup]
+cmds = [
+  "rm -rf client/node_modules", 
+  "rm -rf node_modules/.cache/*", 
+  "rm -rf node_modules/.cache/.npm", 
+  "npm cache clean --force", 
+  "rm -rf client/build/static/js/*.map", 
+  "rm -rf client/build/sslogo.png", 
+  "find . -name '*.log' -delete", 
+  "find . -name '*.tmp' -delete"
+]
+
+[start]
+cmd = "npm run start:prod-with-cron"
+
+[variables]
+NODE_ENV = "production"
+CI = "false"
+DISABLE_ESLINT_PLUGIN = "true" 

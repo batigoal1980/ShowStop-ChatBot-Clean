@@ -1,0 +1,23 @@
+Trend Spotter Extension helps you extract bookmarked TikTok and Instagram videos and analyze them for trending patterns. With secure email authentication, connect seamlessly to your Trend Spotter account.
+
+Features:
+• Secure email authentication with verification codes
+• Extract saved TikTok video URLs (up to 30 most recent)
+• Extract saved Instagram posts/reels (up to 30 most recent)
+• Auto-scroll to load all content automatically
+• Smart filtering - excludes your own videos/posts
+• Remove individual URLs before sending
+• Direct integration with Trend Spotter API
+• Login state persistence
+
+How to Use:
+1. Login with your email (verification code sent)
+2. Navigate to TikTok Saved/Favorites or Instagram saved/all-posts/
+3. Click "Extract Saved URLs" (auto-scrolls and extracts up to 30)
+4. Review and remove unwanted URLs
+5. Send to Trend Spotter for AI trend analysis
+
+Perfect for content creators, marketers, and trend analysts discovering viral content patterns.
+
+Version 1.2.0: Added email auth, simplified interface, optimized to 30 videos per batch.
+

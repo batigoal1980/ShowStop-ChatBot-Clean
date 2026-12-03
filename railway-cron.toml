@@ -1,0 +1,12 @@
+# Railway Cron Configuration  
+# Runs copy theme clustering batch daily at 12:01 AM EST (9:01 PM PST)
+# Deploy as separate service: railway up --service copy-clustering-cron
+
+[phases.setup]
+nixPkgs = ["nodejs_18", "npm"]
+
+[phases.install]
+cmds = ["npm install"]
+
+[start]
+cmd = "node scripts/batch-copy-theme-clustering.js --skip-cache --parallel=2"

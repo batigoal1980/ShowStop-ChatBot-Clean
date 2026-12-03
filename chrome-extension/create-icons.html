@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Icon Generator for Trend Spotter Extension</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #667eea;
+    }
+    .icon-preview {
+      display: flex;
+      gap: 20px;
+      margin: 20px 0;
+      align-items: center;
+    }
+    canvas {
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 5px;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .instructions {
+      background: #f0f0f0;
+      padding: 15px;
+      border-radius: 5px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Trend Spotter Extension Icon Generator</h1>
+    
+    <div class="instructions">
+      <p><strong>Instructions:</strong></p>
+      <ol>
+        <li>Click "Generate Icons" to create the icon images</li>
+        <li>Right-click each canvas and select "Save image as..."</li>
+        <li>Save as:
+          <ul>
+            <li><code>icon16.png</code> (16x16)</li>
+            <li><code>icon48.png</code> (48x48)</li>
+            <li><code>icon128.png</code> (128x128)</li>
+          </ul>
+        </li>
+        <li>Place all three files in the <code>chrome-extension/icons/</code> folder</li>
+      </ol>
+    </div>
+
+    <div class="icon-preview">
+      <div>
+        <h3>16x16</h3>
+        <canvas id="icon16" width="16" height="16"></canvas>
+      </div>
+      <div>
+        <h3>48x48</h3>
+        <canvas id="icon48" width="48" height="48"></canvas>
+      </div>
+      <div>
+        <h3>128x128</h3>
+        <canvas id="icon128" width="128" height="128"></canvas>
+      </div>
+    </div>
+
+    <button onclick="generateIcons()">Generate Icons</button>
+    <button onclick="downloadAll()">Download All Icons</button>
+
+    <script>
+      function drawIcon(canvas, size) {
+        const ctx = canvas.getContext('2d');
+        
+        // Clear canvas
+        ctx.clearRect(0, 0, size, size);
+        
+        // Background gradient
+        const gradient = ctx.createLinearGradient(0, 0, size, size);
+        gradient.addColorStop(0, '#667eea');
+        gradient.addColorStop(1, '#764ba2');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, size, size);
+        
+        // Draw target/trend icon (simplified)
+        ctx.fillStyle = 'white';
+        ctx.strokeStyle = 'white';
+        ctx.lineWidth = size / 16;
+        
+        // Draw a simple target/trend symbol
+        const centerX = size / 2;
+        const centerY = size / 2;
+        const radius = size * 0.3;
+        
+        // Outer circle
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+        ctx.stroke();
+        
+        // Inner circle
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius * 0.6, 0, Math.PI * 2);
+        ctx.stroke();
+        
+        // Center dot
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius * 0.2, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Add arrow pointing up (trend indicator)
+        const arrowSize = size * 0.15;
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY - radius * 0.8);
+        ctx.lineTo(centerX - arrowSize * 0.5, centerY - radius * 0.4);
+        ctx.lineTo(centerX + arrowSize * 0.5, centerY - radius * 0.4);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function generateIcons() {
+        const sizes = [16, 48, 128];
+        sizes.forEach(size => {
+          const canvas = document.getElementById(`icon${size}`);
+          drawIcon(canvas, size);
+        });
+      }
+
+      function downloadCanvas(canvas, filename) {
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      }
+
+      function downloadAll() {
+        generateIcons();
+        setTimeout(() => {
+          downloadCanvas(document.getElementById('icon16'), 'icon16.png');
+          setTimeout(() => {
+            downloadCanvas(document.getElementById('icon48'), 'icon48.png');
+            setTimeout(() => {
+              downloadCanvas(document.getElementById('icon128'), 'icon128.png');
+            }, 200);
+          }, 200);
+        }, 100);
+      }
+
+      // Generate on load
+      window.onload = generateIcons;
+    </script>
+  </div>
+</body>
+</html>
+

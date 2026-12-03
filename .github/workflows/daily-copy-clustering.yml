@@ -1,0 +1,40 @@
+name: Daily Copy Theme Clustering
+
+on:
+  schedule:
+    # Runs daily at 4:15 PM PST (00:15 UTC next day)
+    - cron: '15 0 * * *'
+  workflow_dispatch: # Allows manual triggering
+
+jobs:
+  copy-clustering:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        
+    - name: Install dependencies
+      run: npm install
+      
+    - name: Run copy theme clustering batch
+      env:
+        DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      run: |
+        echo "🚀 Starting daily copy theme clustering at $(date)"
+        node scripts/batch-copy-theme-clustering.js --skip-cache --parallel=2
+        echo "✅ Daily copy theme clustering completed at $(date)"
+        
+    - name: Notify on failure
+      if: failure()
+      run: |
+        echo "❌ Daily copy theme clustering failed at $(date)"
+        # Add notification logic (Slack, email, etc.) here if needed
+

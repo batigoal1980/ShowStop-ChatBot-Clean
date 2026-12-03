@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Trend Spotter - TikTok & Instagram Bookmark Extractor",
+  "version": "1.4.1",
+  "description": "Extract bookmarked TikTok and Instagram video URLs and send them to Trend Spotter for analysis",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://www.tiktok.com/*",
+    "https://*.tiktok.com/*",
+    "https://www.instagram.com/*",
+    "https://*.instagram.com/*",
+    "https://app.showstop.ai/*",
+    "http://localhost/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.tiktok.com/*", "https://*.tiktok.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.instagram.com/*", "https://*.instagram.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["popup.js"],
+      "matches": ["https://www.tiktok.com/*", "https://www.instagram.com/*"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
+

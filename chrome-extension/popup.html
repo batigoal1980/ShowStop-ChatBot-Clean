@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trend Spotter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-content">
+        <div>
+          <h1>🎯 Trend Spotter</h1>
+          <p class="subtitle">Extract TikTok & Instagram bookmarked videos</p>
+        </div>
+        <button id="closeBtn" class="close-btn" title="Close sidebar">
+          <span class="close-icon">×</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Login Section -->
+    <div id="loginSection" class="content">
+      <div class="step-section">
+        <div class="step-content">
+          <p class="step-title">Login Required</p>
+          <p class="step-description">Please login with your email to use Trend Spotter</p>
+          <div class="login-form">
+            <input 
+              type="email" 
+              id="emailInput" 
+              placeholder="Enter your email"
+              class="input-field"
+            />
+            <button id="sendCodeBtn" class="btn btn-primary">
+              <span class="btn-icon">📧</span>
+              Send Verification Code
+            </button>
+            <div id="codeSection" style="display: none;">
+              <input 
+                type="text" 
+                id="codeInput" 
+                placeholder="Enter 6-digit code"
+                class="input-field"
+                maxlength="6"
+              />
+              <button id="verifyCodeBtn" class="btn btn-success">
+                <span class="btn-icon">✓</span>
+                Verify Code
+              </button>
+            </div>
+            <div id="loginStatus" class="status-message"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content (shown after login) -->
+    <div id="mainContent" class="content" style="display: none;">
+      <div class="step-section">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <p class="step-title">📍 Go to Saved Videos</p>
+          <p class="step-description">
+            <strong>TikTok:</strong> Profile → <strong>Saved</strong> or <strong>Favorites</strong><br/>
+            <strong>Instagram:</strong> <code class="url-example">instagram.com/YOUR_USERNAME/saved/all-posts/</code>
+          </p>
+        </div>
+      </div>
+
+      <div class="step-section">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <p class="step-title">🎯 Extract Videos</p>
+          <div class="extract-options">
+            <button id="selectModeBtn" class="btn btn-primary">
+              <span class="btn-icon">✓</span>
+              Enable Select Mode
+            </button>
+            <button id="extractSelectedBtn" class="btn btn-success" style="margin-top: 10px; display: none;">
+              <span class="btn-icon">📥</span>
+              Extract Selected Videos
+            </button>
+            <button id="extractBtn" class="btn btn-primary" style="margin-top: 10px;">
+              <span class="btn-icon">📥</span>
+              Extract All Videos
+            </button>
+          </div>
+          <div id="selectionStatus" class="status-message" style="display: none; margin-top: 8px;">
+            <span id="selectedCount">0</span> video(s) selected
+          </div>
+          <div id="extractStatus" class="status-message" style="margin-top: 8px;"></div>
+        </div>
+      </div>
+
+      <div class="step-section" id="urlsSection" style="display: none;">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <p class="step-title">✅ Review Videos</p>
+          <div class="url-count">
+            <span id="urlCount">0</span> videos extracted
+          </div>
+          <div id="urlsList" class="urls-list"></div>
+          <div class="actions">
+            <button id="copyBtn" class="btn btn-secondary">
+              <span class="btn-icon">📋</span>
+              Copy
+            </button>
+            <button id="clearBtn" class="btn btn-secondary">
+              <span class="btn-icon">🗑️</span>
+              Clear
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-section" id="sendSection" style="display: none;">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <p class="step-title">🚀 Send to Trend Spotter</p>
+          <button id="sendBtn" class="btn btn-success">
+            <span class="btn-icon">🚀</span>
+            Send to Trend Spotter
+          </button>
+          <div id="sendStatus" class="status-message" style="margin-top: 12px;"></div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+
+    <div class="footer">
+      <div id="userInfo" style="display: none; margin-bottom: 12px; padding: 12px; background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%); border-radius: 8px; font-size: 12px; border: 1px solid #d1d5db;">
+        <span id="userEmail"></span>
+        <button id="logoutBtn" class="btn btn-secondary" style="margin-left: 10px; padding: 4px 8px; font-size: 11px;">Logout</button>
+      </div>
+      <a href="#" id="openTrendSpotter" target="_blank">Open Trend Spotter Page</a>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+
